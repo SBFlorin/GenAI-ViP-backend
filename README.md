@@ -66,17 +66,24 @@ The expert-evaluator interface supports 10 synthetic smoking-cessation personas,
 node test_evaluator_study.js
 ```
 
-The developer reported 118/118 evaluator checks passed in a separate study verification. This clean release has not been validated against a live API in this environment. The separate `test_chatbot_prompts.js` was designed for an earlier 15-scenario set and is **not** a passing regression suite for the current 10 personas. Neither script constitutes a live OpenAI end-to-end validation.
+The developer reported 118/118 evaluator checks passed in a separate study verification. A post-release live OpenAI API smoke test of the published v1.0.0 source is documented in [VERIFICATION_v1.0.0.md](VERIFICATION_v1.0.0.md). The separate `test_chatbot_prompts.js` was designed for an earlier 15-scenario set and is **not** a passing regression suite for the current 10 personas. Neither script constitutes a live OpenAI end-to-end validation.
 
 ## Important release cautions
 
 - **Do not push the supplied `.git` history:** historical SQLite objects include account and conversation data. Use a new sanitized repository history.
 - No genuine `.env`, personal data, participant transcripts, audio or exports in the release.
-- This public-source preparation removes the JWT fallback and implements conversation-ownership checks for Socket.IO auxiliary rooms. Independent penetration testing and live end-to-end validation are not claimed.
+- This public-source preparation removes the JWT fallback and implements conversation-ownership checks for Socket.IO auxiliary rooms. Independent penetration testing and comprehensive end-to-end validation are not claimed; only the documented post-release live text-chat smoke test was performed.
 - Verify the behavior and retention of SQLite soft-deletion and external AI processing before collecting research data.
 - The software rights holder authorized public distribution of the released source code under the **MIT License** (see `LICENSE`). Separately licensed third-party assets, if any, remain governed by their own license terms.
 
-A clean install and a live API smoke test were not performed while preparing this documentation.
+### Post-release functional verification (December 2026)
+
+The published `v1.0.0` frontend and backend tags were verified after release in a clean GitHub Actions environment (Ubuntu, Node.js 22, `npm ci`). Verification included a frontend production build with TypeScript checking, backend start-up using an isolated SQLite database, authenticated text-chat, and a three-turn interaction with the **live OpenAI API** (model `gpt-4o-2024-08-06` as returned by the API), including message persistence and retrieval. The [complete verification report](VERIFICATION_v1.0.0.md) contains exact commit identifiers, the public [successful live workflow](https://github.com/andreidr1/GenAI-ViP-v1.0.0-verification/actions/runs/47567772694), the test dialogue, and limits.
+
+This was a **post-release functional smoke test**, separate from the July–August 2026 research deployment. It does not evaluate dialogue quality, educational effectiveness, interactive browser rendering, or performance at scale.
+
+**Known limitation:** if the associated OpenAI account has exhausted its billing credit, this version may display a generic rate-limit message rather than the more specific insufficient-quota message. This does not affect a normally funded API account.
+
 
 ## Source provenance
 
